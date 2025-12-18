@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💖</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>💖 Dear Sajeri 💖</h1>
+    <p>
+      On your special day, I just want you to know how amazing you are.
+      May your life be filled with love, laughter, and endless happiness.
+    </p>
+    <p>Always stay the same beautiful soul 🌸</p>
+  </div>
+
+</body>
+</html>

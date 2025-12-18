@@ -1,0 +1,56 @@
+/* COUNTDOWN */
+const targetDate = new Date("2025-01-01T00:00:00").getTime();
+const btn = document.getElementById("enterBtn");
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    if (btn) btn.disabled = false;
+    return;
+  }
+
+  document.getElementById("days").innerText =
+    Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").innerText =
+    Math.floor((diff / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").innerText =
+    Math.floor((diff / (1000 * 60)) % 60);
+  document.getElementById("seconds").innerText =
+    Math.floor((diff / 1000) % 60);
+}, 1000);
+
+/* ENTER BUTTON */
+if (btn) {
+  btn.onclick = () => {
+    window.location.href = "surprise.html";
+  };
+}
+
+/* CONFETTI */
+const canvas = document.getElementById("confetti");
+if (canvas) {
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = Array.from({ length: 150 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 6 + 4,
+    c: `hsl(${Math.random() * 360},100%,50%)`,
+  }));
+
+  setInterval(() => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += 2;
+      if (p.y > canvas.height) p.y = 0;
+      ctx.beginPath();
+      ctx.fillStyle = p.c;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }, 20);
+}
